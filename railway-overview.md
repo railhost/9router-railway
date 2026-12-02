@@ -2,6 +2,8 @@
 
 9Router is an open-source, self-hosted router for AI coding tools. Claude Code, Codex, Cursor, Cline and other tools talk to one endpoint, and 9Router sends each request to the providers and API keys you connect, falling back to the next one when a quota or rate limit runs out. It is a self-hosted alternative to OpenRouter and LiteLLM.
 
+![The 9Router dashboard: providers and API keys](https://raw.githubusercontent.com/decolua/9router/5ae63d22847e07042e235b40e1d926b65e509013/images/9router.png)
+
 ## About Hosting 9Router
 
 This template runs the official 9Router image as one service, with its SQLite database on a Railway volume.
