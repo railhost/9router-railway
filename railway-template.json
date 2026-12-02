@@ -1,0 +1,47 @@
+{
+  "name": "9Router | AI Coding Router (Claude Code, Codex, Cursor)",
+  "description": "Self-hosted router for Claude Code, Codex, Cursor across providers and keys",
+  "category": "AI/ML",
+  "icon": "https://raw.githubusercontent.com/decolua/9router/5ae63d22847e07042e235b40e1d926b65e509013/public/favicon.svg",
+  "services": {
+    "ef417eb7-d4b9-49b1-9ae8-9e47886b4f45": {
+      "name": "9Router",
+      "source": {
+        "repo": "railhost/9router-railway",
+        "branch": "main"
+      },
+      "deploy": {
+        "healthcheckPath": "/api/health"
+      },
+      "variables": {
+        "INITIAL_PASSWORD": {
+          "defaultValue": "${{secret(32)}}",
+          "description": "Dashboard password. Used until you change it in the dashboard under Profile.",
+          "isOptional": false
+        },
+        "API_KEY_SECRET": {
+          "defaultValue": "${{secret(32)}}",
+          "description": "Signs the API keys 9Router issues. Keep it: changing it breaks every key you have handed out.",
+          "isOptional": false
+        },
+        "BASE_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Public URL of the router, used in dashboard links and SSO callbacks. Set it to your own domain if you add one.",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        }
+      },
+      "volumeMounts": {
+        "ef417eb7-d4b9-49b1-9ae8-9e47886b4f45": {
+          "mountPath": "/data"
+        }
+      }
+    }
+  }
+}
