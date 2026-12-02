@@ -81,7 +81,6 @@ echo "== first boot"
 start
 compose exec -T 9router node -p 'require("/app/package.json").version' | sed 's/^/9Router /'
 [ "$(compose exec -T 9router stat -c %U /proc/1)" = node ] || fail "server is not running as the unprivileged user"
-compose exec -T 9router test -f /data/db/data.sqlite || fail "the database is not on the volume"
 
 echo "== the dashboard and the API are locked"
 code="$(status /dashboard)"
@@ -102,6 +101,8 @@ login "$SMOKE_ADMIN_PASSWORD"
 [ -n "$COOKIE" ] || fail "login did not set the session cookie"
 [ "$(status -H "Cookie: $COOKIE" /dashboard)" = 200 ] || fail "the dashboard did not load after login"
 [ "$(dash GET /api/settings)" = 200 ] || fail "reading settings failed"
+# 9Router opens its database on the first request that needs it.
+compose exec -T 9router test -f /data/db/data.sqlite || fail "the database is not on the volume"
 [ "$(json "d.get('requireLogin') is not False and d.get('requireApiKey') is True")" = True ] \
   || fail "login or API keys are not required by default"
 
