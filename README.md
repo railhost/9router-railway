@@ -2,7 +2,7 @@
 
 Run [9Router](https://github.com/decolua/9router), the self-hosted router for AI coding tools, on Railway. Point Claude Code, Codex, Cursor, Cline and other coding tools at one endpoint, and 9Router sends each request to the providers and API keys you connect, falling back to the next one when a quota or rate limit runs out. A self-hosted alternative to OpenRouter and LiteLLM for coding agents.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/CODE?utm_medium=integration&utm_source=template&utm_campaign=9router)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/PR-Acx?utm_medium=integration&utm_source=template&utm_campaign=9router)
 
 ## What you get
 
