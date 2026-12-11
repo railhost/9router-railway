@@ -7,7 +7,7 @@
 # docker-entrypoint.sh, which fixes volume ownership, refuses to start a fresh
 # instance without a dashboard password, and runs 9Router as the image's
 # unprivileged `node` user.
-ARG NINEROUTER_VERSION=0.5.131
+ARG NINEROUTER_VERSION=0.6.1
 FROM decolua/9router:${NINEROUTER_VERSION}
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
